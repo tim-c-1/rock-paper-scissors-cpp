@@ -4,39 +4,23 @@ using namespace std;
 
 void getPlayerChoice(int &playerChoice);
 int getComputerChoice();
+void playRound(int &playerScore, int &compScore, int &rounds);
 
 int main() {
     // r = 0, p = 1, s = 2
     
-    // get computer choice
-    int compChoice = getComputerChoice();
-
-    // get player choice
-    int playerChoice = 0; 
-    getPlayerChoice(playerChoice);    
-    cout << "player choice: " << playerChoice << "\ncomputer choice: " << compChoice << "\n";
-    
-    // compare it to computer selection of r, p, s
-    if (playerChoice == compChoice){ /*tie*/
-        cout << "TIED\n";
-    } else if (playerChoice == 0 && compChoice == 1){ /*rock vs paper*/
-        cout << "you lose.\n";
-    } else if (playerChoice == 0 && compChoice == 2){ /*rock vs scissors*/
-        cout << "you win!\n";
-    } else if (playerChoice == 1 && compChoice == 0){ /*paper vs rock*/
-        cout << "you win!\n";
-    } else if (playerChoice == 1 && compChoice == 2){ /*paper vs scissors*/
-        cout << "you lose.\n";
-    } else if (playerChoice == 2 && compChoice == 0){ /*scissors vs rock*/
-        cout << "you lose.\n";
-    } else if (playerChoice == 2 && compChoice == 1){ /*scissors vs paper*/
-        cout << "you win!\n";
-    }
-
     // track how many times each has won
-    // when wins reaches 5 for either player, game is over, display winner
-
-
+    int playerScore = 0;
+    int compScore = 0;
+    int rounds = 5; /*default rounds to 5*/
+    cout << "how many rounds would you like to play?: ";
+    cin >> rounds;
+    
+    // when wins reaches rounds for either player, game is over, display winner
+    for (int i = 0; i < rounds; i++){
+        playRound(playerScore, compScore, i);
+        cout << "player: " << playerScore << "\ncomputer: " << compScore << "\n";
+    }
 }
 
 int getComputerChoice(){
@@ -59,7 +43,7 @@ void getPlayerChoice(int &playerChoice){
     // loop to require valid selection. invalid entries loop user back to selection input.
     while (valid){
         cout << "enter selection: ('rock', 'paper', 'scissors'): ";
-        getline(cin, playerSelection);
+        getline(cin >> ws, playerSelection);
 
         if (playerSelection == "rock" || playerSelection == "Rock" || playerSelection == "ROCK"){
             playerChoice = 0;
@@ -76,5 +60,40 @@ void getPlayerChoice(int &playerChoice){
         } else {
             std::cout << "Please enter a valid selection.\n";
         }
+    }
+}
+
+void playRound(int &playerScore, int &compScore, int &rounds){
+    // loop through asking for choices and checking for winners
+    // get computer choice
+    int compChoice = getComputerChoice();
+
+    // get player choice
+    int playerChoice = 0; 
+    getPlayerChoice(playerChoice);    
+    // cout << "player choice: " << playerChoice << "\ncomputer choice: " << compChoice << "\n";
+
+    // compare it to computer selection of r, p, s
+    if (playerChoice == compChoice){ /*tie*/
+        cout << "TIED- replay the round.\n";
+        rounds--; /*tied games get replayed*/
+    } else if (playerChoice == 0 && compChoice == 1){ /*rock vs paper*/
+        cout << "you lose.\n";
+        compScore++;
+    } else if (playerChoice == 0 && compChoice == 2){ /*rock vs scissors*/
+        cout << "you win!\n";
+        playerScore++;
+    } else if (playerChoice == 1 && compChoice == 0){ /*paper vs rock*/
+        cout << "you win!\n";
+        playerScore++;
+    } else if (playerChoice == 1 && compChoice == 2){ /*paper vs scissors*/
+        cout << "you lose.\n";
+        compScore++;
+    } else if (playerChoice == 2 && compChoice == 0){ /*scissors vs rock*/
+        cout << "you lose.\n";
+        compScore++;
+    } else if (playerChoice == 2 && compChoice == 1){ /*scissors vs paper*/
+        cout << "you win!\n";
+        playerScore++;
     }
 }
