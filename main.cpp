@@ -6,6 +6,7 @@ void getPlayerChoice(int &playerChoice);
 int getComputerChoice();
 
 int main() {
+    // r = 0, p = 1, s = 2
     
     // get computer choice
     int compChoice = getComputerChoice();
@@ -16,6 +17,21 @@ int main() {
     cout << "player choice: " << playerChoice << "\ncomputer choice: " << compChoice << "\n";
     
     // compare it to computer selection of r, p, s
+    if (playerChoice == compChoice){ /*tie*/
+        cout << "TIED\n";
+    } else if (playerChoice == 0 && compChoice == 1){ /*rock vs paper*/
+        cout << "you lose.\n";
+    } else if (playerChoice == 0 && compChoice == 2){ /*rock vs scissors*/
+        cout << "you win!\n";
+    } else if (playerChoice == 1 && compChoice == 0){ /*paper vs rock*/
+        cout << "you win!\n";
+    } else if (playerChoice == 1 && compChoice == 2){ /*paper vs scissors*/
+        cout << "you lose.\n";
+    } else if (playerChoice == 2 && compChoice == 0){ /*scissors vs rock*/
+        cout << "you lose.\n";
+    } else if (playerChoice == 2 && compChoice == 1){ /*scissors vs paper*/
+        cout << "you win!\n";
+    }
 
     // track how many times each has won
     // when wins reaches 5 for either player, game is over, display winner
@@ -26,7 +42,6 @@ int main() {
 int getComputerChoice(){
 
     // generate computer selection of r, p, s using random number generation
-    // r = 0, p = 1, s = 2
     srand(time(0)); /*get a random number each time program is run*/
 
     int compChoice = std::rand() % 3;
@@ -37,14 +52,14 @@ int getComputerChoice(){
 void getPlayerChoice(int &playerChoice){
 
     // ask user for their selection of r, p, s
-    string playerSelection = "rock"; /*default player entry is rock*/
+    string playerSelection; 
     
     int valid = 1;
     // figure out what the input meant
     // loop to require valid selection. invalid entries loop user back to selection input.
     while (valid){
         cout << "enter selection: ('rock', 'paper', 'scissors'): ";
-        cin >> playerSelection;
+        getline(cin, playerSelection);
 
         if (playerSelection == "rock" || playerSelection == "Rock" || playerSelection == "ROCK"){
             playerChoice = 0;
@@ -54,6 +69,9 @@ void getPlayerChoice(int &playerChoice){
             valid--;
         } else if (playerSelection == "scissors" || playerSelection == "Scissors" || playerSelection == "SCISSORS"){
             playerChoice = 2;
+            valid--;
+        } else if (playerSelection == ""){ /*default player selection is rock*/
+            playerChoice = 0;
             valid--;
         } else {
             std::cout << "Please enter a valid selection.\n";
